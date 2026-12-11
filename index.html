@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아파트 시세 지도</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="#ranking"><span class="mark">APT</span><span><b>아파트 시세 지도</b><small>전국 실거래가 노트</small></span></a>
+  <p class="navlabel">대시보드</p>
+  <nav id="nav">
+    <a href="#ranking" data-view="ranking"><b>인기순위</b><small>홈 · 거래량 · 가격</small></a>
+    <a href="#map" data-view="map"><b>실거래지도</b><small>세대수만큼 크게 보기</small></a>
+    <a href="#mix" data-view="mix"><b>복합지도</b><small>매매 + 전세 평균 상승률</small></a>
+    <a href="#offers" data-view="offers"><b>매물지도</b><small>호가와 실거래 비교</small></a>
+    <a href="#signal" data-view="signal"><b>이상신호 지도</b><small>매물이 유난한 단지</small></a>
+    <a href="#compare" data-view="compare"><b>호가 × 실거래</b><small>4사분면 비교 차트</small></a>
+    <a href="#hot" data-view="hot"><b>인기지역</b><small>대단지 매매 · 전세</small></a>
+    <a href="#movers" data-view="movers"><b>대단지 모아보기</b><small>크게 움직인 지역</small></a>
+    <a href="#matrix" data-view="matrix"><b>격자</b><small>지역 × 단지 규모</small></a>
+    <a href="#list" data-view="list"><b>단지 목록</b><small>검색 · 정렬 · 상세</small></a>
+    <a href="#admin" data-view="admin"><b>관리자</b><small>파일 올리기 · 자료 현황</small></a>
+  </nav>
+  <div class="sidenote">
+    지도의 면적은 세대수입니다.<br>
+    상승률은 같은 전용면적끼리 최근 3개월 ㎡당 중앙값을 과거 3개월과 비교합니다. 두 기간에 각각 2건 이상 거래된 평형만 씁니다. 1개월 비교는 두 구간이 2개월 겹칩니다.<br>
+    <span id="rentNote"></span>
+  </div>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <span id="crumb" class="crumb"></span>
+    <span class="chips"><span id="demoChip" class="chip warn" hidden>가짜 데이터 — 화면 확인용</span><span id="asofChip" class="chip"></span></span>
+  </header>
+  <main>
+    <div class="head">
+      <span id="headNo" class="headno">01</span>
+      <div>
+        <p id="eyebrow" class="eyebrow"></p>
+        <h1 id="title"></h1>
+        <p id="subtitle" class="quiet"></p>
+      </div>
+    </div>
+
+    <div id="stats" class="stats"></div>
+
+    <section class="card">
+      <div class="toolbar">
+        <div id="sidoSeg" class="seg wrap" role="group" aria-label="시도"></div>
+        <select id="signalSelect" aria-label="이상신호 종류" hidden></select>
+        <div id="metricSeg" class="seg" role="group" aria-label="지표"></div>
+        <div id="contractSeg" class="seg" role="group" aria-label="전세 계약 구분"></div>
+        <div id="periodSeg" class="seg" role="group" aria-label="비교 기간"></div>
+        <div id="sizeSeg" class="seg" role="group" aria-label="단지 규모"></div>
+        <select id="sggSelect" aria-label="시군구"></select>
+        <input id="search" type="search" placeholder="단지명 검색" autocomplete="off" hidden>
+        <div id="legend" class="legend"></div>
+      </div>
+      <div id="priceLegend" class="pricelegend"></div>
+      <div id="notice" class="notice" hidden></div>
+      <div id="view"></div>
+    </section>
+  </main>
+</div>
+
+<div id="region" class="region" role="dialog" aria-labelledby="rTitle" hidden>
+  <div class="region-head">
+    <div><h2 id="rTitle"></h2><p id="rSub" class="quiet small"></p></div>
+    <button id="rClose" class="btn" type="button">닫기</button>
+  </div>
+  <div id="rMap" class="rmap"></div>
+</div>
+
+<dialog id="drawer">
+  <div class="drawer-head">
+    <div><p id="dEyebrow" class="eyebrow"></p><h2 id="dTitle"></h2><p id="dAddr" class="quiet"></p></div>
+    <button id="dClose" class="btn" type="button">닫기</button>
+  </div>
+  <dl id="dInfo" class="info"></dl>
+  <div id="dListing" class="trades"></div>
+  <div id="dOfficial" class="trades official"></div>
+  <div id="dKind" class="seg wrap" role="group" aria-label="거래 종류"></div>
+  <dl id="dChange" class="info"></dl>
+  <div id="dAreas" class="seg wrap" role="group" aria-label="전용면적"></div>
+  <p id="dNote" class="quiet small"></p>
+  <div id="dChart" class="dchart"></div>
+  <div id="dTrades" class="trades"></div>
+  <div id="dFee" class="trades fee"></div>
+</dialog>
+
+<div id="pop" class="pop" hidden></div>
+<script src="./static-loader.js" defer></script>
+</body>
+</html>
